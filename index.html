@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiraj Executive | A/C & Non A/C Deluxe Rooms in Pune</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Shiraj Executive - Comfortable and affordable hotel in Hadapsar, Pune. Book A/C and Non A/C Deluxe Rooms online.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/" class="header-logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">Shiraj <span class="logo-accent">Executive</span></span>
+            </a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#rooms" class="nav-link"><i class="fas fa-bed"></i> Rooms</a></li>
+                    <li><a href="#gallery" class="nav-link"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="#amenities" class="nav-link"><i class="fas fa-concierge-bell"></i> Amenities</a></li>
+                    <li><a href="#location" class="nav-link"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#book" class="btn btn-book-nav">
+                        <i class="fas fa-calendar-check"></i> Book Now
+                    </a>
+                    <a href="/login" class="btn btn-admin-nav">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('img/bkg1.jpg'); background-size: cover; background-position: center;"></div>
+            <div class="hero-slide" style="background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('img/bkg2.jpg'); background-size: cover; background-position: center;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>🏨 Shiraj Executive</h1>
+            <p>A/C & Non A/C Deluxe Rooms in Hadapsar, Pune</p>
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>⭐ 4.8 Rating | 69+ Happy Guests</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="container">
+        <div class="section-title">
+            <h2>🌟 Welcome to Shiraj Executive</h2>
+            <p>Experience comfort and affordability at its best</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 20px;">
+                Shiraj Executive is a comfortable and affordable hotel located in Hadapsar, Pune. 
+                We offer well-maintained A/C and Non A/C Deluxe Rooms, perfect for business travelers, families, and tourists. 
+                Our hotel is known for clean rooms, polite staff, and a peaceful stay experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="container" id="rooms">
+        <div class="section-title">
+            <h2>🛏️ Our Rooms</h2>
+            <p>Choose from our comfortable room options</p>
+        </div>
+        <div class="rooms-grid">
+            <!-- A/C Deluxe Room -->
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=300&fit=crop" 
+                         alt="A/C Deluxe Room" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="room-content">
+                    <h3 class="room-type">❄️ A/C Deluxe Rooms</h3>
+                    <ul class="room-features">
+                        <li><span class="icon">✓</span> Fully air-conditioned rooms</li>
+                        <li><span class="icon">✓</span> Comfortable bedding</li>
+                        <li><span class="icon">✓</span> Clean washroom with hot water</li>
+                        <li><span class="icon">✓</span> Free Wi-Fi</li>
+                        <li><span class="icon">✓</span> Ideal for relaxing premium stay</li>
+                    </ul>
+                    <div class="room-price">₹1,499 <span>/ night</span></div>
+                    <a href="#book" class="btn btn-primary btn-block" onclick="selectRoom('AC')">Book A/C Room</a>
+                </div>
+            </div>
+
+            <!-- Non A/C Deluxe Room -->
+            <div class="room-card">
+                <div class="room-image">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400&h=300&fit=crop" 
+                         alt="Non A/C Deluxe Room" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="room-content">
+                    <h3 class="room-type">🌬️ Non A/C Deluxe Rooms</h3>
+                    <ul class="room-features">
+                        <li><span class="icon">✓</span> Spacious and well-ventilated rooms</li>
+                        <li><span class="icon">✓</span> Budget-friendly option</li>
+                        <li><span class="icon">✓</span> Clean & hygienic environment</li>
+                        <li><span class="icon">✓</span> Free Wi-Fi</li>
+                        <li><span class="icon">✓</span> Best for short and long stays</li>
+                    </ul>
+                    <div class="room-price">₹999 <span>/ night</span></div>
+                    <a href="#book" class="btn btn-outline btn-block" onclick="selectRoom('Non-AC')">Book Non A/C Room</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Amenities Section -->
+    <section class="container" id="amenities" style="background: var(--white); margin: 0; max-width: 100%; padding: 60px 20px;">
+        <div class="section-title">
+            <h2>🏷️ Amenities & Facilities</h2>
+            <p>Everything you need for a comfortable stay</p>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity-item">
+                <div class="amenity-icon">📶</div>
+                <h4>Free Wi-Fi</h4>
+                <p>High-speed internet for all guests</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">🍳</div>
+                <h4>Free Breakfast</h4>
+                <p>Start your day with complimentary breakfast</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">❄️</div>
+                <h4>Air-Conditioned</h4>
+                <p>Comfortable climate control rooms</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">🅿️</div>
+                <h4>Free Parking</h4>
+                <p>Secure parking for all vehicles</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">🧺</div>
+                <h4>Laundry Service</h4>
+                <p>Professional laundry facilities</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">🧹</div>
+                <h4>Clean & Hygienic</h4>
+                <p>Spotless rooms ensured daily</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">🕐</div>
+                <h4>24/7 Front Desk</h4>
+                <p>Round the clock assistance</p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">👨‍👩‍👧‍👦</div>
+                <h4>Family Friendly</h4>
+                <p>Perfect for family stays</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="container" id="gallery">
+        <div class="section-title">
+            <h2>📸 Photo Gallery</h2>
+            <p>Explore our hotel facilities and rooms</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox(0)">
+                <img src="img/bkg1.jpg" alt="Hotel Exterior">
+                <div class="gallery-overlay">🏨 Hotel Exterior</div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(1)">
+                <img src="img/bkg2.jpg" alt="Hotel Lobby">
+                <div class="gallery-overlay">🛋️ Hotel Lobby</div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(2)">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=300&fit=crop" alt="A/C Room">
+                <div class="gallery-overlay">❄️ A/C Deluxe Room</div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(3)">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=400&h=300&fit=crop" alt="Non A/C Room">
+                <div class="gallery-overlay">🌬️ Non A/C Deluxe Room</div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(4)">
+                <img src="img/bkg1.jpg" alt="Bathroom">
+                <div class="gallery-overlay">🚿 Clean Bathroom</div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox(5)">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&h=300&fit=crop" alt="Reception">
+                <div class="gallery-overlay">💁 24/7 Reception</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="container" id="testimonials" style="background: var(--white); margin: 0; max-width: 100%; padding: 60px 20px;">
+        <div class="section-title">
+            <h2>⭐ Customer Reviews</h2>
+            <p>What our guests say about us</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"Excellent stay! Clean rooms, polite staff, and great amenities. Will definitely recommend to friends and family."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">R</div>
+                    <div>
+                        <strong>Rajesh Kumar</strong>
+                        <span>Business Traveler</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"Very affordable and comfortable. The A/C room was perfect. Easy location access from Magarpatta."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">P</div>
+                    <div>
+                        <strong>Priya Sharma</strong>
+                        <span>Family Vacation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"Best budget hotel in Hadapsar! Free breakfast and Wi-Fi included. Staff is very helpful and cooperative."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div>
+                        <strong>Amit Patel</strong>
+                        <span>Tourist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container" id="faq">
+        <div class="section-title">
+            <h2>❓ Frequently Asked Questions</h2>
+            <p>Get answers to common questions</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>What are the check-in and check-out times?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Check-in time is 12:00 PM and check-out time is 11:00 AM. Early check-in and late check-out are subject to availability.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Is breakfast included in the room rate?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, complimentary breakfast is included for all guests during their stay.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>What payment methods do you accept?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept cash, UPI, credit/debit cards, and online bank transfers.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Is parking available?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, free parking is available for all hotel guests.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Do you allow early booking?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can book in advance. We recommend booking at least 1-2 days ahead for guaranteed availability.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Is the hotel family-friendly?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We welcome families and provide comfortable accommodations suitable for all age groups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="container" id="book">
+        <div class="section-title">
+            <h2>📝 Book Your Stay</h2>
+            <p>Reserve your room in just a few steps</p>
+        </div>
+        <div class="booking-section">
+            <h2>🏨 Room Booking Form</h2>
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestName">Full Name *</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="Enter your full name" required>
+                        <div class="error-message" id="nameError">Please enter your name</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" maxlength="10" required>
+                        <div class="error-message" id="mobileError">Please enter a valid 10-digit mobile number</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomType">Room Type *</label>
+                        <select id="roomType" name="roomType" required>
+                            <option value="">Select Room Type</option>
+                            <option value="AC">❄️ A/C Deluxe Room</option>
+                            <option value="Non-AC">🌬️ Non A/C Deluxe Room</option>
+                        </select>
+                        <div class="error-message" id="roomTypeError">Please select a room type</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests *</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Select Guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                        <div class="error-message" id="guestsError">Please select number of guests</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomsRequested">Rooms Required *</label>
+                        <select id="roomsRequested" name="roomsRequested" required>
+                            <option value="">Select Rooms (1-50)</option>
+                        </select>
+                        <div class="error-message" id="roomsRequestedError">Please select rooms required</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkIn">Check-in Date *</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                        <div class="error-message" id="checkInError">Check-in date cannot be in the past</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">Check-out Date *</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                        <div class="error-message" id="checkOutError">Check-out date must be after check-in date</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomPrice">Room Price (per night)</label>
+                        <input type="text" id="roomPrice" name="roomPrice" value="Select room type" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalPrice">Estimated Total</label>
+                        <input type="text" id="totalPrice" name="totalPrice" value="Select room and dates" readonly>
+                    </div>
+                </div>
+
+                <!-- Availability Status -->
+                <div id="availabilityStatus" class="booking-summary hidden">
+                    <h4>📅 Availability Status</h4>
+                    <div class="summary-item">
+                        <span class="summary-label">Selected Room Type:</span>
+                        <span class="summary-value" id="selectedRoomType">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Rooms Available:</span>
+                        <span class="summary-value" id="roomsAvailable">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Your Stay:</span>
+                        <span class="summary-value" id="stayDuration">-</span>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Checking availability...</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                    🏨 Book Room
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Check-in/out Info -->
+    <section class="container" style="background: var(--white); margin: 0; max-width: 100%; padding: 60px 20px;">
+        <div class="section-title">
+            <h2>🕛 Check-In & Check-Out</h2>
+        </div>
+        <div class="amenities-grid" style="max-width: 600px; margin: 0 auto;">
+            <div class="amenity-item">
+                <div class="amenity-icon">📅</div>
+                <h4>Check-In Time</h4>
+                <p><strong>12:00 PM</strong></p>
+            </div>
+            <div class="amenity-item">
+                <div class="amenity-icon">📅</div>
+                <h4>Check-Out Time</h4>
+                <p><strong>11:00 AM</strong></p>
+            </div>
+        </div>
+        <p style="text-align: center; color: var(--text-light); margin-top: 20px;">
+            Early check-in and late check-out are subject to availability.
+        </p>
+    </section>
+
+    <!-- Location Section -->
+    <section class="container" id="location">
+        <div class="section-title">
+            <h2>📍 Location</h2>
+        </div>
+        <div class="location-info">
+            <div class="location-map">
+                <h4>📍 Our Address</h4>
+                <p style="margin-bottom: 15px;">
+                    <strong>Shiraj Executive</strong><br>
+                    Sr. No. 174, Shivratna Building,<br>
+                    Hadapsar, Pune, Maharashtra – 412308
+                </p>
+                <p style="color: var(--text-light);">
+                    📌 Easy access to Magarpatta, Hadapsar Industrial Area & nearby business hubs.
+                </p>
+                <div style="margin-top: 15px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.71759464042!2d73.95048047496205!3d18.486196082600674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2e9620dde3eb3%3A0xecc7247c4ce3e329!2sKANAK%20EXECUTIVE%20%7C%20A%2FC%20%26%20NON%20A%2FC%20DELUX%20ROOM!5e1!3m2!1sen!2sin!4v1770934122733!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 8px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <div class="contact-info" id="contact">
+                <h4>📞 Contact Us</h4>
+                <p>
+                    <span class="contact-icon">📱</span>
+                    <strong>Phone:</strong> 077100 23182
+                </p>
+                <p>
+                    <span class="contact-icon">💬</span>
+                    <strong>WhatsApp:</strong> Available for quick booking & enquiry
+                </p>
+                <p>
+                    <span class="contact-icon">📍</span>
+                    <strong>Google Maps:</strong> FXP3+F6, Pune, Maharashtra
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🏨 Shiraj Executive</h4>
+                <p>Comfortable and affordable hotel in Pune. We offer A/C and Non A/C Deluxe Rooms with excellent amenities and service.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#amenities">Amenities</a></li>
+                    <li><a href="#book">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📱 077100 23182</p>
+                <p>Hadapsar, Pune</p>
+                <p>📧 info@shirajexecutive.com</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">📘</a>
+                    <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">📷</a>
+                    <a href="https://twitter.com" target="_blank" class="social-link" title="Twitter">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shiraj Executive. All rights reserved.</p>
+            <p>Developed by <a href="https://ishreyash.netlify.app" rel="noopener noreferrer" style="color: #b28f06; text-decoration: underline;">Shreyash Mate</a></p>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h3>Booking Confirmed!</h3>
+            <div id="confirmationDetails"></div>
+            <p>Thank you for choosing Shiraj Executive. We look forward to serving you!</p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="script.js"></script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917710023182" class="whatsapp-float" target="_blank" title="Book via WhatsApp">
+        💬
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Gallery Image">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); prevImage()">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); nextImage()">&#10095;</button>
+    </div>
+</body>
+</html>

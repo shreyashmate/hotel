@@ -1,0 +1,24 @@
+{
+  "name": "kanak-executive-hotel",
+  "version": "1.0.0",
+  "description": "Hotel room booking web application for Kanak Executive - A/C & Non A/C Deluxe Rooms in Pune",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "hotel",
+    "booking",
+    "ac-rooms",
+    "non-ac-rooms",
+    "pune"
+  ],
+  "author": "Kanak Executive",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.22.1",
+    "express-session": "^1.17.3"
+  }
+}

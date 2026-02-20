@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Shiraj Executive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">🏨 Shiraj <span>Executive</span></a>
+            <nav>
+                <ul>
+                    <li><span style="color: rgba(255,255,255,0.8);">Admin Panel</span></li>
+                    <li><a href="#" onclick="logout()" class="btn btn-book">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>👨‍💼 Admin Panel</h3>
+                <p id="adminName">Welcome, Admin</p>
+            </div>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li><a href="#" class="active" onclick="showSection('dashboard', event)">
+                        <span class="icon">📊</span> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('bookings', event)">
+                        <span class="icon">📝</span> Bookings
+                    </a></li>
+                    <li><a href="#" onclick="showSection('rooms', event)">
+                        <span class="icon">🛏️</span> Room Settings
+                    </a></li>
+                    <li><a href="#" onclick="showSection('availableRooms', event)">
+                        <span class="icon">🛌</span> Available Rooms
+                    </a></li>
+                    <li><a href="#" onclick="showSection('reports', event)">
+                        <span class="icon">📈</span> Reports
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection">
+                <h2 style="margin-bottom: 30px;">📊 Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card ac">
+                        <div class="icon">❄️</div>
+                        <h4>A/C Rooms Available</h4>
+                        <div class="value" id="acAvailable">-</div>
+                    </div>
+                    <div class="stat-card nonac">
+                        <div class="icon">🌬️</div>
+                        <h4>Non A/C Rooms Available</h4>
+                        <div class="value" id="nonAcAvailable">-</div>
+                    </div>
+                    <div class="stat-card bookings">
+                        <div class="icon">📅</div>
+                        <h4>Today's Check-ins</h4>
+                        <div class="value" id="todayBookings">-</div>
+                    </div>
+                    <div class="stat-card bookings">
+                        <div class="icon">📆</div>
+                        <h4>This Month's Bookings</h4>
+                        <div class="value" id="monthBookings">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">📋</div>
+                        <h4>Total Bookings</h4>
+                        <div class="value" id="totalBookings">-</div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <h3>📝 Recent Bookings</h3>
+                        <a href="#" onclick="showSection('bookings')" class="btn btn-primary" style="padding: 8px 16px;">View All</a>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Room Type</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookings">
+                                <tr>
+                                    <td colspan="6" style="text-align: center;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookingsSection" class="hidden">
+                <h2 style="margin-bottom: 30px;">📝 Booking Management</h2>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>📋 All Bookings</h3>
+                        <div class="filter-group">
+                            <select id="filterRoomType" onchange="filterBookings()">
+                                <option value="all">All Rooms</option>
+                                <option value="AC">A/C Rooms</option>
+                                <option value="Non-AC">Non A/C Rooms</option>
+                            </select>
+                            <select id="filterStatus" onchange="filterBookings()">
+                                <option value="all">All Status</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <input type="date" id="filterDate" onchange="filterBookings()" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px;">
+                        </div>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Mobile</th>
+                                    <th>Room Type</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Guests</th>
+                                    <th>Room Price</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allBookings">
+                                <tr>
+                                    <td colspan="11" style="text-align: center;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Settings Section -->
+            <section id="roomsSection" class="hidden">
+                <h2 style="margin-bottom: 30px;">🛏️ Room Settings</h2>
+                
+                <!-- Room Capacity -->
+                <div class="settings-section">
+                    <h3>📊 Room Capacity</h3>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label for="acRoomsCount">A/C Deluxe Rooms Total</label>
+                            <input type="number" id="acRoomsCount" min="1" max="20" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="nonAcRoomsCount">Non A/C Deluxe Rooms Total</label>
+                            <input type="number" id="nonAcRoomsCount" min="1" max="20" value="5">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="updateRoomSettings()">💾 Save Room Settings</button>
+                </div>
+
+                <!-- Maintenance Dates -->
+                <div class="settings-section">
+                    <h3>🔧 Maintenance / Closed Dates</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">
+                        Select dates when room booking should be closed (maintenance, renovations, etc.)
+                    </p>
+                    <div class="form-group">
+                        <label for="maintenanceDate">Add Maintenance Date</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" id="maintenanceDate">
+                            <button class="btn btn-outline" onclick="addMaintenanceDate()">➕ Add</button>
+                        </div>
+                    </div>
+                    <div class="maintenance-dates">
+                        <h4>Closed Dates:</h4>
+                        <div class="date-tags" id="maintenanceTags">
+                            <span style="color: var(--text-light);">No maintenance dates set</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Availability -->
+                <div class="settings-section">
+                    <h3>📅 Today's Availability</h3>
+                    <div class="stats-grid" style="margin-top: 20px;">
+                        <div class="stat-card ac">
+                            <div class="icon">❄️</div>
+                            <h4>A/C Rooms Available</h4>
+                            <div class="value" id="dashAcAvailable">-</div>
+                        </div>
+                        <div class="stat-card nonac">
+                            <div class="icon">🌬️</div>
+                            <h4>Non A/C Rooms Available</h4>
+                            <div class="value" id="dashNonAcAvailable">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Available Rooms Section -->
+            <section id="availableRoomsSection" class="hidden">
+                <h2 style="margin-bottom: 30px;">🛌 Available Rooms</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card ac">
+                        <div class="icon">❄️</div>
+                        <h4>A/C Rooms Available Today</h4>
+                        <div class="value" id="availableRoomsAc">-</div>
+                    </div>
+                    <div class="stat-card nonac">
+                        <div class="icon">🌬️</div>
+                        <h4>Non A/C Rooms Available Today</h4>
+                        <div class="value" id="availableRoomsNonAc">-</div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Advanced Availability Checker</h3>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label for="advRoomType">Room Type</label>
+                            <select id="advRoomType">
+                                <option value="AC">A/C Deluxe Room</option>
+                                <option value="Non-AC">Non A/C Deluxe Room</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="advCheckIn">Check-in Date</label>
+                            <input type="date" id="advCheckIn">
+                        </div>
+                        <div class="form-group">
+                            <label for="advCheckOut">Check-out Date</label>
+                            <input type="date" id="advCheckOut">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="checkAdvancedAvailability()">Check Availability</button>
+
+                    <div id="advancedAvailabilityResult" class="booking-summary hidden" style="margin-top: 20px;">
+                        <div class="summary-item">
+                            <span class="summary-label">Status:</span>
+                            <span class="summary-value" id="advStatusValue">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Rooms Available:</span>
+                            <span class="summary-value" id="advRoomsValue">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reportsSection" class="hidden">
+                <h2 style="margin-bottom: 30px;">📈 Reports & Analytics</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon">📊</div>
+                        <h4>Total Bookings</h4>
+                        <div class="value" id="reportTotalBookings">-</div>
+                    </div>
+                    <div class="stat-card ac">
+                        <div class="icon">❄️</div>
+                        <h4>A/C Room Bookings</h4>
+                        <div class="value" id="reportAcBookings">-</div>
+                    </div>
+                    <div class="stat-card nonac">
+                        <div class="icon">🌬️</div>
+                        <h4>Non A/C Room Bookings</h4>
+                        <div class="value" id="reportNonAcBookings">-</div>
+                    </div>
+                    <div class="stat-card bookings">
+                        <div class="icon">📅</div>
+                        <h4>Today's Bookings</h4>
+                        <div class="value" id="reportTodayBookings">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon">❌</div>
+                        <h4>Cancelled Bookings</h4>
+                        <div class="value" id="reportCancelledBookings">-</div>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <h3>📋 Booking History</h3>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Room Type</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingHistory">
+                                <tr>
+                                    <td colspan="8" style="text-align: center;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h3>📝 Booking Details</h3>
+            <div id="bookingDetails"></div>
+            <div style="margin-top: 20px;">
+                <button class="btn btn-success action-btn confirm" onclick="confirmBooking()">✅ Confirm</button>
+                <button class="btn btn-danger action-btn cancel" onclick="cancelBooking()">❌ Cancel</button>
+                <button class="btn btn-outline" onclick="closeBookingModal()" style="margin-left: 10px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

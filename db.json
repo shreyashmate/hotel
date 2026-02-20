@@ -1,0 +1,27 @@
+{
+  "bookings": [
+    {
+      "id": "KBMLTTBAWQ23QJ",
+      "guestName": "Shreyash Mate",
+      "mobile": "9921628303",
+      "roomType": "Non-AC",
+      "checkIn": "2026-02-21",
+      "checkOut": "2026-02-24",
+      "guests": "1",
+      "roomsRequested": 3,
+      "roomPrice": 999,
+      "totalAmount": 8991,
+      "status": "confirmed",
+      "createdAt": "2026-02-19T18:46:34.490Z"
+    }
+  ],
+  "admin": {
+    "username": "admin",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"
+  },
+  "roomSettings": {
+    "acRooms": 5,
+    "nonAcRooms": 5,
+    "maintenanceDates": []
+  }
+}
